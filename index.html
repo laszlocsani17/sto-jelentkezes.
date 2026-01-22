@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STO Mechanic – Tagfelvétel</title>
 
+<!-- ======================================================
+     STÍLUS – EREDETI + BŐVÍTÉSEK
+====================================================== -->
 <style>
+
+/* ================= ALAP VÁLTOZÓK ================= */
 :root{
 --panel:#0b1220;
 --panel2:#0f172a;
@@ -14,10 +19,14 @@
 --sub:#94a3b8;
 --accent:#3b82f6;
 --accent-soft:rgba(59,130,246,.45);
+--danger:#ef4444;
+--success:#22c55e;
 }
 
+/* ================= RESET ================= */
 *{box-sizing:border-box}
 
+/* ================= BODY ================= */
 body{
 margin:0;
 font-family:system-ui;
@@ -28,7 +37,7 @@ url("https://i.imgur.com/h3zRZNe.png") center/cover fixed;
 overflow-x:hidden;
 }
 
-/* STO LIGHT */
+/* ================= STO FÉNY ================= */
 .sto-light{
 position:fixed;
 inset:-50%;
@@ -39,9 +48,11 @@ animation:stoMove 22s linear infinite;
 pointer-events:none;
 z-index:0;
 }
-@keyframes stoMove{50%{transform:translate(-6%,-6%)}}
+@keyframes stoMove{
+50%{transform:translate(-6%,-6%)}
+}
 
-/* HEADER */
+/* ================= HEADER ================= */
 header{
 display:grid;
 grid-template-columns:auto 1fr auto;
@@ -53,7 +64,10 @@ backdrop-filter:blur(8px);
 z-index:3;
 position:relative;
 }
-.logo{height:46px;filter:drop-shadow(0 0 20px var(--accent))}
+.logo{
+height:46px;
+filter:drop-shadow(0 0 20px var(--accent));
+}
 header h1{
 margin:0;
 text-align:center;
@@ -62,7 +76,7 @@ font-size:18px;
 text-shadow:0 0 30px var(--accent);
 }
 
-/* NAV */
+/* ================= NAV ================= */
 nav{
 display:flex;
 justify-content:center;
@@ -84,7 +98,7 @@ color:var(--accent);
 box-shadow:0 0 16px rgba(59,130,246,.5);
 }
 
-/* MAIN */
+/* ================= MAIN PANEL ================= */
 main{
 display:none;
 max-width:900px;
@@ -100,6 +114,7 @@ z-index:5;
 .section{display:none}
 .section.active{display:block}
 
+/* ================= BACK BUTTON ================= */
 .back-btn{
 position:absolute;
 top:18px;
@@ -109,14 +124,12 @@ color:var(--sub);
 }
 .back-btn:hover{color:var(--accent)}
 
-h2,h3{color:var(--accent)}
-
+/* ================= FORM ================= */
 label{
 display:block;
 margin:14px 0 6px;
 color:var(--sub);
 }
-
 input,textarea{
 width:100%;
 padding:12px;
@@ -125,10 +138,9 @@ border:1px solid var(--muted);
 background:#020617;
 color:var(--text);
 }
-
 textarea{min-height:120px}
 
-/* RADIO */
+/* ================= RADIO ================= */
 .radio-group{
 display:flex;
 gap:12px;
@@ -150,27 +162,90 @@ color:var(--accent);
 box-shadow:0 0 14px rgba(59,130,246,.4);
 }
 
-/* STO SCROLL */
+/* ================= SCROLL ================= */
 .scroll{
 max-height:420px;
 overflow-y:auto;
 padding-right:10px;
+
+/* Firefox */
 scrollbar-width:thin;
-scrollbar-color:var(--accent) rgba(15,23,42,.6);
-}
-.scroll::-webkit-scrollbar{width:8px}
-.scroll::-webkit-scrollbar-track{
-background:rgba(15,23,42,.65);
-border-radius:12px;
-}
-.scroll::-webkit-scrollbar-thumb{
-background:linear-gradient(180deg,var(--accent),#60a5fa);
-border-radius:12px;
-box-shadow:0 0 14px var(--accent-soft);
+scrollbar-color: var(--accent) rgba(15,23,42,.6);
 }
 
-/* SEND */
-.footer{text-align:right;margin-top:26px}
+/* Chrome / Edge / Safari */
+.scroll::-webkit-scrollbar{
+width:10px;
+}
+
+.scroll::-webkit-scrollbar-track{
+background:linear-gradient(
+180deg,
+rgba(2,6,23,.6),
+rgba(15,23,42,.8)
+);
+border-radius:12px;
+box-shadow:inset 0 0 8px rgba(0,0,0,.8);
+}
+
+.scroll::-webkit-scrollbar-thumb{
+background:linear-gradient(
+180deg,
+var(--accent),
+#60a5fa
+);
+border-radius:12px;
+box-shadow:
+0 0 10px var(--accent-soft),
+inset 0 0 6px rgba(255,255,255,.15);
+border:2px solid rgba(2,6,23,.6);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover{
+background:linear-gradient(
+180deg,
+#60a5fa,
+var(--accent)
+);
+box-shadow:
+0 0 16px var(--accent),
+inset 0 0 8px rgba(255,255,255,.25);
+}
+/* ================= STO SECTION TITLES ================= */
+.sto-section-title{
+margin:32px 0 14px;
+font-size:20px;
+letter-spacing:3px;
+color:var(--accent);
+text-transform:uppercase;
+text-shadow:
+0 0 6px rgba(59,130,246,.6),
+0 0 16px rgba(59,130,246,.45),
+0 0 32px rgba(59,130,246,.35);
+position:relative;
+}
+
+/* alsó neon vonal */
+.sto-section-title::after{
+content:"";
+display:block;
+margin-top:6px;
+height:2px;
+width:100%;
+background:linear-gradient(
+90deg,
+transparent,
+var(--accent),
+transparent
+);
+box-shadow:0 0 14px var(--accent);
+}
+
+/* ================= SEND ================= */
+.footer{
+text-align:right;
+margin-top:26px;
+}
 .send{
 background:linear-gradient(135deg,var(--accent),#60a5fa);
 border:none;
@@ -180,9 +255,17 @@ font-weight:800;
 cursor:pointer;
 opacity:.4;
 }
-.send:enabled{opacity:1}
+.send.enabled{opacity:1}
 
-/* CONFIRM */
+/* ================= ERROR MSG ================= */
+.error-msg{
+color:var(--danger);
+margin-top:10px;
+font-weight:700;
+display:none;
+}
+
+/* ================= OVERLAY CONFIRM ================= */
 .confirm-overlay{
 position:fixed;
 inset:0;
@@ -214,18 +297,43 @@ font-weight:700;
 cursor:pointer;
 }
 .no{background:var(--muted);color:#fff}
-.yes{background:#22c55e;color:#fff}
-.danger{background:#ef4444;color:#fff}
+.yes{background:var(--success);color:#fff}
+.danger{background:var(--danger);color:#fff}
+
+/* ================= SUCCESS OVERLAY ================= */
+.success-overlay{
+position:absolute;
+inset:0;
+background:rgba(2,6,23,.9);
+backdrop-filter:blur(6px);
+display:none;
+align-items:center;
+justify-content:center;
+border-radius:20px;
+z-index:30;
+animation:fadeIn .4s ease;
+}
+.success-box{
+background:var(--panel2);
+padding:30px 36px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 40px var(--accent-soft);
+animation:scaleIn .4s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{transform:scale(.85)}to{transform:scale(1)}}
+
 </style>
 </head>
 
 <body>
+
 <div class="sto-light"></div>
 
 <header>
 <img src="https://i.imgur.com/bNWMuxg.png" class="logo">
 <h1>STO MECHANIC – TAGFELVÉTEL</h1>
-<div></div>
 </header>
 
 <nav>
@@ -234,44 +342,42 @@ cursor:pointer;
 </nav>
 
 <main id="panel">
+
 <div class="back-btn" onclick="openBackConfirm()">← Vissza</div>
 
-<!-- INFORMÁCIÓK – TELJES, EREDETI -->
+<!-- ================= INFO ================= -->
 <section id="info" class="section">
 <h2>🛠️ STO Motors Mechanic – Tagfelvétel</h2>
-
 <div class="scroll">
-<p>
-Szeretnél egy <b>megbízható, erős csapat</b> tagja lenni?<br>
-Most itt az esélyed! Csatlakozz a <b>STO Motors Mechanic</b>-hoz még ma!
-</p>
+<p>Szeretnél egy <b>megbízható, erős csapat</b> tagja lenni?<br>
+Most itt az esélyed! Csatlakozz a <b>STO Motors Mechanic</b>-hoz még ma!</p>
 
 <h3>🔧 Elvárásaink</h3>
 <ul>
-<li>✅ Betöltött 16. életév (1–2 év eltérés belefér)</li>
-<li>✅ Csapatban való együttműködés</li>
-<li>✅ Aktivitás és megbízhatóság</li>
-<li>✅ Szerver szabályzat ismerete</li>
-<li>✅ Minimum 2 nap aktív szerelés</li>
+<li>✅ Betöltött 16. életév (1-2 év eltérés még belefér)</li>
+<li>✅ Tudj csapatban dolgozni</li>
+<li>✅ Légy aktív és megbízható</li>
+<li>✅ Ismerd a szerver szabályzatát</li>
+<li>✅ 1 hétig minimum szerelni! </li>
 </ul>
 
 <h3>🎁 Amit kínálunk</h3>
 <ul>
 <li>🤝 Kedves és befogadó közösség</li>
-<li>💸 Teljesítmény alapú bónuszok</li>
-<li>📈 Előrelépési lehetőség</li>
-<li>📅 Közös programok</li>
-<li>🎯 Stabil vezetőség</li>
-<li>🛠️ Tanulási, fejlődési lehetőség</li>
+<li>💸 Bónuszok – teljesítmény alapján</li>
+<li>📈 Előrelépési lehetőségek ranglétrán</li>
+<li>📅 Napi aktivitás, közös programok</li>
+<li>🎯 Stabil háttér és tisztességes vezetés</li>
+<li>🛠️ Lehetőség tanulásra, fejlődésre</li>
 </ul>
 
 <h3>🚫 Amit nem tolerálunk</h3>
 <ul>
 <li>❌ Hazugság</li>
 <li>❌ Lopás</li>
-<li>❌ Folyamatos közmunka</li>
 <li>❌ Inaktivitás</li>
-<li>❌ Tiszteletlen viselkedés</li>
+<li>❌ Folyamatos közmunka</li>
+<li>❌ Flegma, tiszteletlen viselkedés</li>
 </ul>
 </div>
 
@@ -280,54 +386,75 @@ Most itt az esélyed! Csatlakozz a <b>STO Motors Mechanic</b>-hoz még ma!
 </label>
 </section>
 
-<!-- TGF – TELJES, EREDETI KÉRDÉSEK -->
+<!-- ================= TGF ================= -->
 <section id="tgf" class="section">
 <h2>📄 TGF – Jelentkezés</h2>
 
 <div class="scroll" id="tgfFields">
 
-<h3>OOC Részleg</h3>
+<h3 class="sto-section-title">OOC</h3>
 <label>Discord-ID</label><input>
 <label>Discord Neved</label><input>
 <label>E-mail</label><input>
 <label>Mennyi idős vagy?</label><input>
 
-<label>Mesélj magadról! (5–10 összetett mondat)</label><textarea></textarea>
+<label>Mesélj magadról!</label>
+<textarea></textarea>
 
-<label>Mennyi időt tudsz napi szinten RP-re szánni?</label>
+<label>Mennyi időt tudsz RP-re szánni?</label>
 <div class="radio-group">
 <div class="radio-option">1-2 órát</div>
 <div class="radio-option">3-5 órát</div>
 <div class="radio-option">5+ óra</div>
 </div>
 
-<label>Voltál-e már más szerveren szerelő?</label><textarea></textarea>
-<label>Miért pont téged válasszunk?</label><textarea></textarea>
+<label>Voltál-e már szerelő?</label>
+<textarea></textarea>
 
-<h3>IC Részleg</h3>
-<label>Karaktered neve?</label><input>
-<label>Írd le röviden a karaktered történetét</label><textarea></textarea>
-<label>Milyen tulajdonságok jellemzik a karakteredet?</label><textarea></textarea>
+<label>Miért pont téged válasszunk?</label>
+<textarea></textarea>
 
-<label>Rendelkezel jogosítvánnyal?</label>
+<h3 class="sto-section-title">IC</h3>
+<label>Karaktered neve</label><input>
+<label>Történet</label><textarea></textarea>
+<label>Tulajdonságok</label><textarea></textarea>
+
+<label>Van jogosítvány?</label>
 <div class="radio-group">
 <div class="radio-option">Igen</div>
 <div class="radio-option">Nem</div>
 </div>
 
-<label>Mennyire tudsz csapatban dolgozni és a főnökök felé rugalmas lenni?</label><textarea></textarea>
+<label>Csapatmunka</label>
+<textarea></textarea>
+
+</div>
+
+<div class="error-msg" id="errorMsg">
+❌ Nem töltöttél ki minden mezőt!
 </div>
 
 <div class="footer">
 <button class="send" id="send" disabled onclick="openSendConfirm()">Küldés</button>
 </div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+<div class="success-box">
+<h2>✅ Köszönjük hogy jelentkeztél!</h2>
+<p>A továbbiakról Discordon értesítünk!</p>
+</div>
+</div>
+
 </section>
 
-<!-- CONFIRM PANELS -->
+</main>
+
+<!-- ================= CONFIRM ================= -->
 <div class="confirm-overlay" id="backConfirm">
 <div class="confirm-box">
-<h3>Biztos visszalépsz?</h3>
-<p>Minden megadott adat elvész.</p>
+<h3>Biztos vagy benne?</h3>
+<p>Minden adat el fog veszni.</p>
 <div class="confirm-actions">
 <button class="no" onclick="closeBackConfirm()">Nem</button>
 <button class="danger" onclick="confirmBack()">Igen</button>
@@ -345,76 +472,179 @@ Most itt az esélyed! Csatlakozz a <b>STO Motors Mechanic</b>-hoz még ma!
 </div>
 </div>
 
-</main>
-
 <script>
-const WEBHOOK_URL="https://discord.com/api/webhooks/1463973586644500705/ESeMv7UqFr0nu21a2AkeaIyJWHjzJvUd_qMpn4fVzWxl00iSAESl0DRXDs4qMFrYpu1W";
+/* ================= GLOBAL ================= */
+const WEBHOOK_URL="https://discord.com/api/webhooks/1463808045602570261/yisCN4zvx0stUZySEWwyOoOcAQhY0UmhPJfxkIAK1k9Do-3etUm8JdwMv866WMTBMuJY";
 
+/* ================= ELEMENTEK ================= */
 const panel=document.getElementById("panel");
 const accept=document.getElementById("accept");
-const send=document.getElementById("send");
+const sendBtn=document.getElementById("send");
+const errorMsg=document.getElementById("errorMsg");
+const successOverlay=document.getElementById("successOverlay");
 
+/* ================= OPEN SECTION ================= */
 function openSection(id,btn){
-panel.style.display="block";
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+  panel.style.display="block";
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
 }
 
-accept.addEventListener("change",()=>send.disabled=!accept.checked);
-
-/* RADIO */
-document.querySelectorAll(".radio-group").forEach(group=>{
-group.querySelectorAll(".radio-option").forEach(opt=>{
-opt.onclick=()=>{
-group.querySelectorAll(".radio-option").forEach(o=>o.classList.remove("active"));
-opt.classList.add("active");
-};
-});
+/* ================= RADIO ================= */
+document.querySelectorAll(".radio-option").forEach(opt=>{
+  opt.onclick=()=>{
+    opt.parentElement.querySelectorAll(".radio-option").forEach(o=>o.classList.remove("active"));
+    opt.classList.add("active");
+    checkForm();
+  };
 });
 
-/* BACK */
+/* ================= CHECK FORM ================= */
+function checkForm(){
+  let valid=true;
+
+  document.querySelectorAll("#tgfFields input, #tgfFields textarea").forEach(el=>{
+    if(!el.value.trim()) valid=false;
+  });
+
+  document.querySelectorAll("#tgfFields .radio-group").forEach(g=>{
+    if(!g.querySelector(".active")) valid=false;
+  });
+
+  if(valid && accept.checked){
+    sendBtn.disabled=false;
+    sendBtn.classList.add("enabled");
+    errorMsg.style.display="none";
+  }else{
+    sendBtn.disabled=true;
+    sendBtn.classList.remove("enabled");
+  }
+}
+
+document.querySelectorAll("input,textarea").forEach(el=>{
+  el.addEventListener("input",checkForm);
+});
+accept.addEventListener("change",checkForm);
+
+/* ================= BACK ================= */
 const backConfirm=document.getElementById("backConfirm");
-function openBackConfirm(){backConfirm.classList.add("show")}
-function closeBackConfirm(){backConfirm.classList.remove("show")}
+function openBackConfirm(){ backConfirm.classList.add("show") }
+function closeBackConfirm(){ backConfirm.classList.remove("show") }
 function confirmBack(){
-closeBackConfirm();
-panel.style.display="none";
-document.querySelectorAll("input,textarea").forEach(e=>e.value="");
-accept.checked=false;
-send.disabled=true;
-document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  closeBackConfirm();
+  panel.style.display="none";
 }
 
-/* SEND */
+/* ================= SEND CONFIRM ================= */
 const sendConfirm=document.getElementById("sendConfirm");
-function openSendConfirm(){sendConfirm.classList.add("show")}
-function closeSendConfirm(){sendConfirm.classList.remove("show")}
+function openSendConfirm(){
+  if(sendBtn.disabled){
+    errorMsg.style.display="block";
+    return;
+  }
+  sendConfirm.classList.add("show");
+}
+function closeSendConfirm(){ sendConfirm.classList.remove("show") }
 
+/* ================= SEND ================= */
 async function sendToDiscord(){
-closeSendConfirm();
-let text="";
-document.querySelectorAll("#tgfFields label").forEach(l=>{
-const el=l.nextElementSibling;
-if(el){
-if(el.classList.contains("radio-group")){
-const sel=el.querySelector(".active");
-text+=`**${l.innerText}** ${sel?sel.innerText:"-"}\n`;
-}else{
-text+=`**${l.innerText}** ${el.value||"-"}\n`;
-}
-}
-});
-await fetch(WEBHOOK_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({content:text})
-});
-alert("✅ Jelentkezés elküldve Discordra!");
+  closeSendConfirm();
+  sendBtn.disabled=true;
+  successOverlay.style.display="flex";
+
+  const id=Math.random().toString(36).substring(2,8).toUpperCase();
+  const date=new Date().toLocaleString("hu-HU");
+
+  const getValue=(labelText)=>{
+    const labels=document.querySelectorAll("#tgfFields label");
+    for(const l of labels){
+      if(l.innerText.trim()===labelText){
+        const el=l.nextElementSibling;
+        if(el.classList.contains("radio-group")){
+          const sel=el.querySelector(".active");
+          return sel?sel.innerText:"-";
+        }
+        return el.value||"-";
+      }
+    }
+    return "-";
+  };
+
+  const oocText=`
+🆔 **Jelentkezési ID:** \`${id}\`
+📅 **Dátum:** ${date}
+
+**👤 Discord ID**
+${getValue("Discord-ID")}
+
+**💬 Discord név**
+${getValue("Discord Neved")}
+
+**📧 E-mail**
+${getValue("E-mail")}
+
+**🎂 Kor**
+${getValue("Mennyi idős vagy?")}
+
+**🧠 Bemutatkozás**
+${getValue("Mesélj magadról!")}
+
+**⏰ RP idő**
+${getValue("Mennyi időt tudsz RP-re szánni?")}
+
+**🔧 Volt már szerelő**
+${getValue("Voltál-e már szerelő?")}
+
+**⭐ Miért téged válasszunk**
+${getValue("Miért pont téged válasszunk?")}
+`;
+
+  const icText=`
+**🎭 Karakter neve**
+${getValue("Karaktered neve")}
+
+**📖 Karakter történet**
+${getValue("Történet")}
+
+**🧩 Tulajdonságok**
+${getValue("Tulajdonságok")}
+
+**🚗 Jogosítvány**
+${getValue("Van jogosítvány?")}
+
+**🤝 Csapatmunka**
+${getValue("Csapatmunka")}
+`;
+
+  fetch(WEBHOOK_URL,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({
+      username:"STO Mechanic TGF",
+      avatar_url:"https://i.imgur.com/bNWMuxg.png",
+      embeds:[
+        {
+          title:"🛠️ STO Mechanic – Új jelentkezés",
+          color:0x3b82f6,
+          footer:{ text:`STO Motors Mechanic • ID: ${id}` }
+        },
+        {
+          title:"📘 OOC Részleg",
+          description:oocText,
+          color:0x60a5fa
+        },
+        {
+          title:"📙 IC Részleg",
+          description:icText,
+          color:0x2563eb
+        }
+      ]
+    })
+  });
 }
 </script>
 
 </body>
 </html>
-
