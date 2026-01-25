@@ -333,7 +333,7 @@ animation:scaleIn .4s ease;
 
 <header>
 <img src="https://i.imgur.com/bNWMuxg.png" class="logo">
-<h1>STO MECHANIC – TAGFELVÉTEL</h1>
+<h1>STO MECHANIC - TAGFELVÉTEL</h1>
 </header>
 
 <nav>
@@ -393,40 +393,40 @@ Most itt az esélyed! Csatlakozz a <b>STO Motors Mechanic</b>-hoz még ma!</p>
 <div class="scroll" id="tgfFields">
 
 <h3 class="sto-section-title">OOC</h3>
-<label>Discord-ID ‼️Kötelező‼️</label><input>
-<label>Discord Neved ‼️Kötelező‼️</label><input>
-<label>E-mail ‼️Kötelező‼️</label><input>
-<label>Mennyi idős vagy? ‼️Kötelező‼️</label><input>
+<label>Discord-ID ‼️Kötelező‼️</label><input id="field_11">
+<label>Discord Neved ‼️Kötelező‼️</label><input id="field_10">
+<label>E-mail ‼️Kötelező‼️</label><input id="field_9">
+<label>Mennyi idős vagy? ‼️Kötelező‼️</label><input id="field_8">
 
 <label>Mesélj magadról! ‼️Minimum 5-10 összetett mondatban‼️</label>
-<textarea></textarea>
+<textarea id="field_7"></textarea>
 
 <label>Mennyi időt tudsz RP-re szánni? ‼️Jelöld be azt ami neked megfelel‼️</label>
-<div class="radio-group">
+<div class="radio-group" data-id="radio_2">
 <div class="radio-option">1-2 órát</div>
 <div class="radio-option">3-5 órát</div>
 <div class="radio-option">5+ óra</div>
 </div>
 
 <label>Voltál-e már más szerveren szerelő, Hol és mennyit? ‼️Minimum 1-2 összetett mondatban‼️</label>
-<textarea></textarea>
+<textarea id="field_6"></textarea>
 
 <label>Miért pont téged válasszunk? ‼️Minimum 3 összetett mondatban‼️</label>
-<textarea></textarea>
+<textarea id="field_5"></textarea>
 
 <h3 class="sto-section-title">IC</h3>
-<label>Karaktered neve? ‼️IC‼️ </label><input>
-<label>Írd le röviden a karaktered történetet ‼️Minimum 2-3 összetett mondatban‼️</label><textarea></textarea>
-<label>Milyen tulajdonságok jellemzik a karakteredet? ‼️Kötelező‼️</label><textarea></textarea>
+<label>Karaktered neve? ‼️IC‼️ </label><input id="field_4">
+<label>Írd le röviden a karaktered történetet ‼️Minimum 2-3 összetett mondatban‼️</label><textarea id="field_3"></textarea>
+<label>Milyen tulajdonságok jellemzik a karakteredet? ‼️Kötelező‼️</label><textarea id="field_2"></textarea>
 
 <label>Rendelkezel jogosítvánnyal ? ‼️Kötelező‼️</label>
-<div class="radio-group">
+<div class="radio-group" data-id="radio_1">
 <div class="radio-option">Igen</div>
 <div class="radio-option">Nem</div>
 </div>
 
 <label>Mennyire tudsz csapatban dolgozni és , főnökök fele rugalmas lenni? ‼️Minimum 1-3 összetett mondatban‼️</label>
-<textarea></textarea>
+<textarea id="field_1"></textarea>
 
 </div>
 
@@ -549,103 +549,61 @@ function openSendConfirm(){
 function closeSendConfirm(){ sendConfirm.classList.remove("show") }
 
 /* ================= SEND ================= */
+
 async function sendToDiscord(){
   closeSendConfirm();
   sendBtn.disabled=true;
   successOverlay.style.display="flex";
 
-  const id=Math.random().toString(36).substring(2,8).toUpperCase();
+  const appId=Math.random().toString(36).substring(2,8).toUpperCase();
   const date=new Date().toLocaleString("hu-HU");
 
-  const getValue=(labelText)=>{
-    const labels=document.querySelectorAll("#tgfFields label");
-    for(const l of labels){
-      if(l.innerText.trim()===labelText){
-        const el=l.nextElementSibling;
-        if(el.classList.contains("radio-group")){
-          const sel=el.querySelector(".active");
-          return sel?sel.innerText:"-";
-        }
-        return el.value||"-";
+  const val = id => document.getElementById(id)?.value.trim() || "-";
+  const radio = id => document.querySelector(`.radio-group[data-id="${id}"] .radio-option.active`)?.innerText || "-";
+
+  const payload = {
+    username:"STO Mechanic TGF",
+    avatar_url:"https://i.imgur.com/bNWMuxg.png",
+    content:"<@&1465009846620389550>",    /* ========1464961827665477635======= */
+    embeds:[
+      {
+        title:"🛠️ STO Mechanic – Új jelentkezés",
+        color:0x3b82f6,
+        description:`🆔 **Jelentkezési ID:** \`${appId}\`\n📅 **Dátum:** ${date}`
+      },
+      {
+        title:"📘 OOC",
+        color:0x60a5fa,
+        description:
+`**Discord-ID ‼️Kötelező‼️**\n${val("field_11")}\n
+**Discord Neved ‼️Kötelező‼️**\n${val("field_10")}\n
+**E-mail ‼️Kötelező‼️**\n${val("field_9")}\n
+**Mennyi idős vagy? ‼️Kötelező‼️**\n${val("field_8")}\n
+**Mesélj magadról! ‼️Minimum 5-10 összetett mondatban‼️**\n${val("field_7")}\n
+**Mennyi időt tudsz RP-re szánni? ‼️Jelöld be azt ami neked megfelel‼️**\n${radio("radio_2")}\n
+**Voltál-e már más szerveren szerelő, Hol és mennyit? ‼️Minimum 1-2 összetett mondatban‼️**\n${val("field_6")}\n
+**Miért pont téged válasszunk? ‼️Minimum 3 összetett mondatban‼️**\n${val("field_5")}`
+      },
+      {
+        title:"📙 IC",
+        color:0x2563eb,
+        description:
+`**Karaktered neve? ‼️IC‼️**\n${val("field_4")}\n
+**Írd le röviden a karaktered történetet ‼️Minimum 2-3 összetett mondatban‼️**\n${val("field_3")}\n
+**Milyen tulajdonságok jellemzik a karakteredet? ‼️Kötelező‼️**\n${val("field_2")}\n
+**Rendelkezel jogosítvánnyal ? ‼️Kötelező‼️**\n${radio("radio_1")}\n
+**Mennyire tudsz csapatban dolgozni és , főnökök fele rugalmas lenni? ‼️Minimum 1-3 összetett mondatban‼️**\n${val("field_1")}`
       }
-    }
-    return "-";
+    ]
   };
-
-  const oocText=`
-🆔 **Jelentkezési ID:** \`${id}\`
-📅 **Dátum:** ${date}
-
-**👤 Discord ID**
-${getValue("Discord-ID")}
-
-**💬 Discord név**
-${getValue("Discord Neved")}
-
-**📧 E-mail**
-${getValue("E-mail")}
-
-**🎂 Kor**
-${getValue("Mennyi idős vagy?")}
-
-**🧠 Bemutatkozás**
-${getValue("Mesélj magadról!")}
-
-**⏰ RP idő**
-${getValue("Mennyi időt tudsz RP-re szánni?")}
-
-**🔧 Volt már szerelő**
-${getValue("Voltál-e már szerelő?")}
-
-**⭐ Miért téged válasszunk**
-${getValue("Miért pont téged válasszunk?")}
-`;
-
-  const icText=`
-**🎭 Karakter neve**
-${getValue("Karaktered neve")}
-
-**📖 Karakter történet**
-${getValue("Történet")}
-
-**🧩 Tulajdonságok**
-${getValue("Tulajdonságok")}
-
-**🚗 Jogosítvány**
-${getValue("Van jogosítvány?")}
-
-**🤝 Csapatmunka**
-${getValue("Csapatmunka")}
-`;
 
   fetch(WEBHOOK_URL,{
     method:"POST",
     headers:{ "Content-Type":"application/json" },
-    body:JSON.stringify({
-      username:"STO Mechanic TGF",
-      avatar_url:"https://i.imgur.com/bNWMuxg.png",
-      embeds:[
-        {
-          title:"🛠️ STO Mechanic – Új jelentkezés",
-          color:0x3b82f6,
-          footer:{ text:`STO Motors Mechanic • ID: ${id}` }
-        },
-        {
-          title:"📘 OOC Részleg",
-          description:oocText,
-          color:0x60a5fa
-        },
-        {
-          title:"📙 IC Részleg",
-          description:icText,
-          color:0x2563eb
-        }
-      ]
-    })
+    body:JSON.stringify(payload)
   });
 }
 </script>
 
 </body>
 </html>
-
